@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
-from app.api.v1 import admin, ai_chat, analytics, auth, community, legal, public, reports, temples, users
+from app.api.v1 import admin, ai_chat, analytics, auth, community, heritage, legal, property_records, public, reports, temples, users
 from app.core.config import get_settings
 from app.core.rate_limit import limiter
 
@@ -39,7 +39,7 @@ app.include_router(users.router, prefix=API_PREFIX)
 app.include_router(admin.router, prefix=API_PREFIX)
 app.include_router(public.router, prefix=API_PREFIX)
 app.include_router(temples.router, prefix=API_PREFIX)
-app.include_router(legal.router, prefix=API_PREFIX)
+app.include_router(legal.router, prefix=API_PREFIX)\napp.include_router(property_records.router, prefix=API_PREFIX)\napp.include_router(heritage.router, prefix=API_PREFIX)
 app.include_router(reports.router, prefix=API_PREFIX)
 app.include_router(community.router, prefix=API_PREFIX)
 app.include_router(ai_chat.router, prefix=API_PREFIX)
