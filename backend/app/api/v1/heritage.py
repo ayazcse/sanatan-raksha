@@ -49,7 +49,7 @@ def submit_heritage_document(payload: HeritageDocumentCreate, db: Session = Depe
     db.refresh(record)
     return HeritageDocumentOut(
         id=record.id, temple_id=record.temple_id, title=record.title, document_type=record.document_type,
-        language=record.language, source_attribution=record.source_attribution, license=record.license,
+        language=record.language, source_url=record.file_path, source_attribution=record.source_attribution, license=record.license,
         copyright_notes=record.copyright_notes, research_notes=record.research_notes,
         verification_status=record.verification_status.value, created_at=record.created_at, updated_at=record.updated_at,
     )
