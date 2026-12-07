@@ -11,7 +11,8 @@ import { MODERATOR_ROLES, hasAnyRole } from "@/lib/roles";
 
 const NAV_LINKS = [
   { href: "/temples", label: "Temples" },
-  { href: "/heritage", label: "Heritage Archive" },\n  { href: "/property-records", label: "Property Records" },
+  { href: "/heritage", label: "Heritage Archive" },
+  { href: "/property-records", label: "Property Records" },
   { href: "/legal", label: "Legal Awareness" },
   { href: "/community", label: "Community" },
   { href: "/ai-assistant", label: "Dharma AI" },
