@@ -76,6 +76,30 @@ each request (`app/core/deps.py::require_roles`) — a JWT's role claim is never
 | `POST /legal/resources` | Moderator+ | Add a new legal resource (moderator-authored/reviewed only — not open submission, since legal citations need a higher bar) |
 | `GET /legal/resources/{resource_id}` | Public | Detail view |
 
+## Property & Legal Records — Module D
+
+| Method & path | Auth | Purpose |
+|---|---|---|
+| `GET /property-records` | Public | Lists only moderator-verified official records |
+| `POST /property-records` | Authenticated | Submit a record for review; starts `pending_review` |
+| `GET /property-records/mine` | Authenticated | View the current user's submissions |
+| `GET /property-records/moderation-queue` | Moderator+ | Review pending records |
+| `PATCH /property-records/{id}/verification-status` | Moderator+ | Change status with a required note and audit trail |
+
+This is a source index, not a title-search, title-insurance, encroachment determination or legal-advice service. No evidence uploads are enabled.
+
+## Heritage Preservation Archive — Module H
+
+| Method & path | Auth | Purpose |
+|---|---|---|
+| `GET /heritage/documents` | Public | Lists only moderator-verified archive entries |
+| `POST /heritage/documents` | Authenticated | Submit metadata and an HTTPS link to an existing public source |
+| `GET /heritage/documents/mine` | Authenticated | View the current user's submissions |
+| `GET /heritage/documents/moderation-queue` | Moderator+ | Review pending archive entries |
+| `PATCH /heritage/documents/{id}/verification-status` | Moderator+ | Change status with a required note and audit trail |
+
+The archive is link/metadata-only. It does not host uploads, perform OCR, or independently authenticate artefacts or copyright claims. A public listing means the entry passed platform review, not that the artefact's historical authenticity is certified.
+
 ## Incident reports (`/reports`) — Module E, the safety-critical module
 
 | Method & path | Auth | Purpose |
