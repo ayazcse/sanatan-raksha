@@ -45,7 +45,7 @@ No revenue or willingness-to-pay has been validated yet.
 - FastAPI backend deployed on Render: https://sanatan-raksha-backend-ax22.onrender.com
 - PostgreSQL 16 provisioned on Render.
 - Existing modules include temple directory, legal awareness, community directory, moderated incident reports, analytics and role-based administration.
-- Modules D and H MVP implementation is in pull request #3; not yet merged or production-deployed.
+- Modules D and H MVP implementation was merged in PR #3. The frontend build is production-ready; the backend rollout and live endpoint verification are still in progress as of this brief.
 - AI provider is not configured in production; do not pitch AI chat as live.
 - No verified user count, institutional partners, revenue, field impact or product-market fit is established in this brief.
 
