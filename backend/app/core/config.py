@@ -40,6 +40,16 @@ class Settings(BaseSettings):
     # --- Database ---
     database_url: str = "sqlite:///./dev.db"
 
+    @property
+    def sqlalchemy_database_url(self) -> str:
+        """Use psycopg v3 for generic PostgreSQL URLs supplied by managed hosts."""
+        url = self.database_url
+        if url.startswith("postgres://"):
+            return "postgresql+psycopg://" + url[len("postgres://"):]
+        if url.startswith("postgresql://"):
+            return "postgresql+psycopg://" + url[len("postgresql://"):]
+        return url
+
     # --- Auth ---
     jwt_secret_key: str = "CHANGE_ME_TO_A_LONG_RANDOM_SECRET"
     jwt_algorithm: str = "HS256"
