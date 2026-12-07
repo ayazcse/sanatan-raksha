@@ -41,7 +41,7 @@ No revenue or willingness-to-pay has been validated yet.
 - Publish a transparent correction and takedown process before scaling.
 
 ## Current product status (as of 7 Dec 2026)
-- Public frontend deployed: https://sanatan-raksha.vercel.app
+- Public frontend deployed: https://sanatan-raksha-ayaz-alam1.vercel.app
 - FastAPI backend deployed on Render: https://sanatan-raksha-backend-ax22.onrender.com
 - PostgreSQL 16 provisioned on Render.
 - Existing modules include temple directory, legal awareness, community directory, moderated incident reports, analytics and role-based administration.
