@@ -43,7 +43,7 @@ No revenue or willingness-to-pay has been validated yet.
 ## Current product status (as of 7 Dec 2026)
 - Public frontend deployed: https://sanatan-raksha-ayaz-alam1.vercel.app
 - FastAPI backend deployed on Render: https://sanatan-raksha-backend-ax22.onrender.com
-- PostgreSQL 16 provisioned on Render.
+- PostgreSQL 16 provisioned on Render Free tier for demo only. Render Free Postgres expires 30 days after creation and has no backups; upgrade or migrate before any real pilot or production data.
 - Existing modules include temple directory, legal awareness, community directory, moderated incident reports, analytics and role-based administration.
 - Modules D and H MVP implementation was merged in PR #3. The frontend build is production-ready; the backend rollout and live endpoint verification are still in progress as of this brief.
 - AI provider is not configured in production; do not pitch AI chat as live.
