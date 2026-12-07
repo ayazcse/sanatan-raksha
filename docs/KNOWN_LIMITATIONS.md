@@ -8,18 +8,8 @@ here, it's reasonable to assume it works as described elsewhere in `docs/` — b
 
 ## Not built at all
 
-- **Module D — Property & Legal Records API and frontend.** The database schema exists in full
-  (`PropertyRecord`, `PropertyRecordDocument`, `PropertyRecordAudit` in
-  `backend/app/models/legal.py`) but there is no FastAPI router, no Pydantic schema, and no
-  frontend page for it. A deployment that needs this module today would need to build it before
-  launch.
-- **Module H — Heritage Preservation Archive.** The `HeritageDocument` model
-  (`backend/app/models/temple.py`) and its table exist, but there is no OCR pipeline, no upload
-  API, and no frontend. `/dashboard/documents` shows an honest "not built yet" message rather than
-  fabricated content.
-- **`/heritage` route.** The site navigation links to it (as "Heritage Archive") in anticipation of
-  Module H; until that module exists, this route 404s. Fix this either by building Module H or by
-  removing the nav link if shipping without it.
+- **Module D — Property & Legal Records is an MVP, not a title-verification service.** The API supports authenticated submissions, contributor-private views, moderator queues, audited status changes, and public listing of moderator-verified official records. It does not ingest land-registry data, determine ownership, establish possession, detect encroachment, or provide legal opinions. Supporting document uploads are not enabled.
+- **Module H — Heritage Preservation Archive is metadata/link-only.** Contributors can submit HTTPS links to existing public source material with attribution and licence metadata; entries remain unpublished until moderator review. The archive does not upload or host files, run OCR, authenticate historical artefacts, or independently validate copyright/licence claims. The legacy `/dashboard/documents` screen may still show the earlier placeholder; public archive browsing is at `/heritage`.
 - **Background job scheduling.** `apscheduler` is a pinned dependency in
   `backend/requirements.txt` but nothing currently schedules a job with it. There is no recurring
   retraining, no scheduled data-source refresh, no scheduled digest email.
