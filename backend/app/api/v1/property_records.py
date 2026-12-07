@@ -34,6 +34,8 @@ def list_property_records(
 
 @router.post("", response_model=PropertyRecordOut, status_code=status.HTTP_201_CREATED)
 def submit_property_record(payload: PropertyRecordCreate, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    if payload.source_url and (urlparse(payload.source_url).scheme != "https" or not urlparse(payload.source_url).netloc):
+        raise HTTPException(status_code=422, detail="Source URL must be a public HTTPS URL")
     record = PropertyRecord(**payload.model_dump(), submitted_by_user_id=user.id, verification_status=VerificationStatus.PENDING_REVIEW)
     db.add(record)
     db.commit()
