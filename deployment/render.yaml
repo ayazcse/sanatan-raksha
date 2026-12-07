@@ -1,0 +1,64 @@
+# Render Blueprint for the Sanatan Raksha backend + database.
+#
+# This deploys ONLY the backend (FastAPI) and a managed PostgreSQL instance.
+# The frontend deploys separately to Vercel (see deployment/vercel.json and
+# docs/DEPLOYMENT_GUIDE.md) — Render's Blueprint format has no first-class
+# Next.js target that matches Vercel's edge/ISR behavior, so splitting the
+# two is the simpler, more honest choice rather than forcing both onto one
+# platform.
+#
+# Usage: connect this repository in the Render dashboard ("New +" ->
+# "Blueprint"), point it at this file, and Render will provision the
+# services below. See docs/DEPLOYMENT_GUIDE.md for the full walkthrough,
+# including which environment variables you must fill in by hand (anything
+# not given a `generateValue`/`fromDatabase` here, e.g. AI provider keys).
+
+databases:
+  - name: sanatan-raksha-db
+    plan: free
+    postgresMajorVersion: "16"
+    ipAllowList: [] # Render's default: only this account's services can connect
+
+services:
+  - type: web
+    name: sanatan-raksha-backend
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: backend
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      alembic upgrade head
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sanatan-raksha-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true # Render generates a strong random value on first deploy
+      - key: APP_ENV
+        value: production
+      - key: CORS_ALLOWED_ORIGINS
+        # Set this by hand in the Render dashboard once the Vercel frontend
+        # URL is known (e.g. https://sanatan-raksha.vercel.app) — it can't
+        # be known at blueprint-definition time, and the .env.example
+        # default (localhost) would block the real frontend in production.
+        sync: false
+      - key: AI_PROVIDER
+        value: none # flip to "gemini" or "openai_compatible" once credentials exist (see docs/AI_RAG_GUIDE.md)
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: EMBEDDING_PROVIDER
+        value: none
+      - key: ML_MODELS_DIR
+        value: ./ml/models
+        # NOTE (honest limitation): Render's free/standard web services have
+        # an ephemeral filesystem — anything written here (including
+        # ml/models/ artifacts from a `promote.py` run) is lost on every
+        # redeploy or restart. For ML artifacts to survive a restart in a
+        # real deployment, either add a Render Disk (persistent volume)
+        # mounted at this path, or change services/ml to load artifacts
+        # from object storage instead. This repository does neither today
+        # — see docs/KNOWN_LIMITATIONS.md and docs/ML_TRAINING_GUIDE.md.

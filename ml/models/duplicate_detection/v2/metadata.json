@@ -1,0 +1,30 @@
+{
+  "task_name": "duplicate_detection",
+  "algorithm": "tfidf_cosine_similarity",
+  "version_label": "v2",
+  "hyperparameters": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 5000,
+    "stop_words": "english",
+    "similarity_threshold": 0.2
+  },
+  "train_metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0
+  },
+  "test_metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0
+  },
+  "trained_at": "2026-12-04T06:38:56.076013+00:00",
+  "vocabulary_size": 466,
+  "real_descriptions_used_for_vocab": 2,
+  "evaluation_set": "synthetic \u2014 see ml/training/duplicate_detection/eval_pairs.py"
+}
