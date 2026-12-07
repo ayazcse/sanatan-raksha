@@ -39,13 +39,13 @@ app.include_router(users.router, prefix=API_PREFIX)
 app.include_router(admin.router, prefix=API_PREFIX)
 app.include_router(public.router, prefix=API_PREFIX)
 app.include_router(temples.router, prefix=API_PREFIX)
-app.include_router(legal.router, prefix=API_PREFIX)\napp.include_router(property_records.router, prefix=API_PREFIX)\napp.include_router(heritage.router, prefix=API_PREFIX)
+app.include_router(legal.router, prefix=API_PREFIX)
+app.include_router(property_records.router, prefix=API_PREFIX)
+app.include_router(heritage.router, prefix=API_PREFIX)
 app.include_router(reports.router, prefix=API_PREFIX)
 app.include_router(community.router, prefix=API_PREFIX)
 app.include_router(ai_chat.router, prefix=API_PREFIX)
 app.include_router(analytics.router, prefix=API_PREFIX)
-# Phase 9: heritage preservation archive (Module H) is not yet built — see
-# docs/KNOWN_LIMITATIONS.md for current status.
 
 
 @app.get("/health", tags=["system"])
